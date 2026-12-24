@@ -9,7 +9,7 @@
 # Build stage: runs on the build machine's own platform. The bundle is plain JavaScript and the
 # runtime dependencies have no native modules (quickjs-emscripten is WebAssembly), so one build
 # serves every target platform and the runtime stage needs no emulation.
-FROM --platform=$BUILDPLATFORM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS build
+FROM --platform=$BUILDPLATFORM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS build
 WORKDIR /src
 ENV ELECTRON_SKIP_BINARY_DOWNLOAD=1 \
     npm_config_fund=false \
@@ -25,7 +25,7 @@ COPY docker/cli-deps.mjs ./docker/
 RUN npm run build:cli && node docker/cli-deps.mjs /opt/courier
 
 # Runtime stage: Node.js 22 on Alpine, the bundle and its production dependencies, nothing else.
-FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+FROM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="Courier CLI" \
       org.opencontainers.image.description="Courier command-line runner: run Courier and Postman collections (console, JSON and JUnit reports) and serve saved examples with courier mock" \
